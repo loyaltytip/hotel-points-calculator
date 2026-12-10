@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Points Calculator — Free Points to Dollars Tool</title>
+<meta name="description" content="Free hotel points calculator. See what 100,000 points are worth across 9 programs, test a buy decision, and price a real award with taxes included.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">Hotel&nbsp;Points<span class="brand-dot">.</span></a>
+    <nav class="topnav">
+      <a href="#calculator">Calculator</a>
+      <a href="#chart">Value chart</a>
+      <a href="#formula">Formula</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Updated December 2026</p>
+    <h1>Hotel Points Calculator</h1>
+    <p class="lede">A hotel points calculator turns a balance into a dollar figure you can act on. Enter your program and points to see the low, typical and high value of that balance, then price a specific award with taxes and fees included to find out whether points or cash is the better deal. The range is a screen; the formula at the bottom settles the decision.</p>
+  </div>
+</section>
+
+<section id="calculator" class="section">
+  <div class="wrap">
+    <div class="calc-card">
+      <h2>Screen a balance, then price the award</h2>
+
+      <div class="grid3">
+        <div class="field">
+          <label for="programme">Program</label>
+          <select id="programme"><option value="">Loading the chart…</option></select>
+        </div>
+        <div class="field">
+          <label for="points">Hotel points</label>
+          <input id="points" type="number" min="1000" max="10000000" step="1000" value="100000" inputmode="numeric">
+          <span class="hint">Whole balance, not just the shortfall.</span>
+        </div>
+        <div class="field">
+          <label for="price">Price per point (optional)</label>
+          <input id="price" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="e.g. 0.64">
+          <span class="hint">US cents. Compared with the chart value.</span>
+        </div>
+      </div>
+
+      <div class="out" id="out" role="status" aria-live="polite">
+        <div class="nums">
+          <div class="num"><span class="lbl">Low</span><strong id="low">—</strong><small id="lowc">—</small></div>
+          <div class="num"><span class="lbl">Typical</span><strong id="typ">—</strong><small id="typc">—</small></div>
+          <div class="num"><span class="lbl">High</span><strong id="high">—</strong><small id="highc">—</small></div>
+        </div>
+        <div class="bar"><i id="fill"></i><b id="mark"></b></div>
+        <div class="scale"><span>0¢</span><span id="scale">2.5 cents per point</span></div>
+        <div class="advice"><strong id="verdict">—</strong><p id="why">—</p></div>
+        <div class="real" id="real">—</div>
+        <p class="realnote" id="realnote">—</p>
+      </div>
+
+      <h3 class="sub">Now price one award you can actually book</h3>
+      <div class="grid3">
+        <div class="field">
+          <label for="fare">Cash rate for the same room ($)</label>
+          <input id="fare" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 350">
+        </div>
+        <div class="field">
+          <label for="awardpoints">Points that award costs</label>
+          <input id="awardpoints" type="number" min="0" step="1000" inputmode="numeric" placeholder="e.g. 50000">
+        </div>
+        <div class="field">
+          <label for="fees">Taxes and mandatory fees ($)</label>
+          <input id="fees" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0">
+          <span class="hint">Only what you still pay on the award.</span>
+        </div>
+      </div>
+
+      <p class="note"><strong>Why there is no category multiplier.</strong> A flat multiplier would overstate a low-category Hyatt night and understate a peak-date Marriott resort. Hotel programs price awards by category, date and property in different ways, so use the real cash rate of the room you would actually book. If your status waives resort fees on award stays, leave them out of the fee field.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chart" class="section">
+  <div class="wrap">
+    <h2>Hotel points value chart</h2>
+    <p>The low and high columns are the realistic band for an ordinary redemption; the typical column is the midpoint of that band, the figure to use when you are deciding whether to keep, buy or transfer a balance. One hundred thousand points at 0.7 cents is $700 of travel — arithmetic, not a promise.</p>
+    <div class="tscroll">
+      <table class="lt-table">
+        <thead>
+          <tr><th>Program</th><th>Value per point</th><th>Typical</th><th>100,000 points worth</th><th>Where the value comes from</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Accor Live Limitless</td><td>2.0 – 2.2¢</td><td>2.1¢</td><td>$2,000 – $2,200</td><td>Fixed redemption value set by Accor; no upside beyond the guaranteed rate</td></tr>
+          <tr><td>World of Hyatt</td><td>1.4 – 2.2¢</td><td>1.8¢</td><td>$1,400 – $2,200</td><td>Low category awards and luxury properties under the same chart</td></tr>
+          <tr><td>Choice Privileges</td><td>0.6 – 1.2¢</td><td>0.9¢</td><td>$600 – $1,200</td><td>Good value at European and Asian properties, weak in the United States</td></tr>
+          <tr><td>Marriott Bonvoy</td><td>0.7 – 0.9¢</td><td>0.8¢</td><td>$700 – $900</td><td>Dynamic pricing; luxury and resort dates create the high end</td></tr>
+          <tr><td>Best Western Rewards</td><td>0.5 – 0.6¢</td><td>0.55¢</td><td>$500 – $600</td><td>Broad footprint but few high-value redemption sweet spots</td></tr>
+          <tr><td>IHG One Rewards</td><td>0.5 – 0.7¢</td><td>0.6¢</td><td>$500 – $700</td><td>Fourth night reward and point breaks improve ordinary redemptions</td></tr>
+          <tr><td>Wyndham Rewards</td><td>0.6 – 1.4¢</td><td>1.0¢</td><td>$600 – $1,400</td><td>Flat-rate tiers make the value predictable, not exceptional</td></tr>
+          <tr><td>Radisson Rewards</td><td>0.25 – 0.4¢</td><td>0.325¢</td><td>$250 – $400</td><td>Editorial estimate; frequent promotions matter more than the base rate</td></tr>
+          <tr><td>Hilton Honors</td><td>0.35 – 0.6¢</td><td>0.475¢</td><td>$350 – $600</td><td>Fifth night free and points-and-money help, but points are plentiful</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">Typical values are US cents as of December 2026 and are the midpoints of the planning bands on our our hotel points value chart on LoyaltyTip. Low and high columns are the ends of each band, except Accor, whose rate is fixed by the program. Radisson is an editorial estimate because it is not in the monthly valuation tables.</p>
+  </div>
+</section>
+
+<section id="formula" class="section alt">
+  <div class="wrap">
+    <h2>The only formula you need</h2>
+    <p>One calculation decides any redemption:</p>
+    <p class="formula">(Cash rate of the room − taxes and fees you still pay on the award) ÷ points required × 100 = cents per point.</p>
+    <p>Run it on a $350 room that costs 50,000 points with no award taxes. You save $350, so the return is $0.007 per point, or 0.70 cents. That is a reasonable Marriott redemption, a poor Hyatt redemption, and a bad use of Accor points. The same 50,000 points at a Hyatt Category 7 property with a $900 cash rate returns 1.80 cents — the points are not better in the abstract, the booking is.</p>
+    <p>Use the rate you would actually pay, not a rate you saw once on a sale page. If you would not have booked the room at that price, the saving is imaginary and the points were simply spent. Subtract only the taxes and mandatory fees the award forces you to pay, since those are costs the cash booking avoids. Everything else is a refinement of this one calculation.</p>
+  </div>
+</section>
+
+<section id="rules" class="section">
+  <div class="wrap">
+    <h2>Three rules that protect your points</h2>
+    <div class="cards">
+      <div class="card"><h3>Do not buy points on spec</h3><p>Most hotel points sell well above their typical redemption value. A sale price only works when the price per point is below the value of an award you have already found. Buy the shortfall on a booking you can price, not a balance you hope to use later.</p></div>
+      <div class="card"><h3>Check the fees the award still charges</h3><p>Award stays can still attract taxes, resort fees and parking. Some programs waive resort fees for elites on award nights, others do not. If you ignore the fee line, the cents-per-point figure flatters the redemption.</p></div>
+      <div class="card"><h3>A high typical value is not a promise</h3><p>Hyatt and Accor sit far above the other programs, but Hyatt value depends on finding low-category availability, and Accor points have a fixed ceiling. A mid-range Hilton night is not made better by the existence of a Category 7 Hyatt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section alt">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <details><summary>How much are hotel points worth?</summary><p>Hotel points are worth between 0.325 and 2.2 US cents each in 2026 across the nine programs here. World of Hyatt is worth about 1.8 cents at the midpoint of its band, and Accor Live Limitless has a fixed value of roughly 2.1 cents. The exact value depends on the cash rate of the room you replace.</p></details>
+    <details><summary>How much are 100,000 hotel points worth?</summary><p>At the midpoint values in the chart, 100,000 points are worth about $325 to $1,000 for most programs. The same balance is worth about $1,800 with World of Hyatt and about $2,100 with Accor Live Limitless. These are travel values, not cash you can withdraw.</p></details>
+    <details><summary>Are hotel points worth more than airline miles?</summary><p>Usually no. Airline miles typically return 1.0 to 1.5 cents each, while most hotel points return 0.4 to 0.8 cents. World of Hyatt and Accor are the exceptions that can match or beat a mile.</p></details>
+    <details><summary>Which hotel points are worth the most?</summary><p>Accor Live Limitless has the highest fixed value at about 2.1 US cents per point, followed by World of Hyatt at about 1.8 cents at the midpoint of its band. Accor cannot appreciate beyond its fixed rate, while Hyatt value depends on category and availability. The program you can actually use beats the one with the highest number.</p></details>
+    <details><summary>Is it worth buying hotel points?</summary><p>Only when the price per point is below the value you will get from a specific award. Most hotel point sales price between 0.5 and 1.0 cents, which can work for Hyatt or Accor and usually fails for Hilton or IHG. Buy the shortfall on a booking you have already priced, not a balance you hope to use later.</p></details>
+    <details><summary>Do hotel points expire?</summary><p>Rules vary by program and by account activity. Some programs exempt members with elite status or a co-branded card, and most restart the clock with qualifying earning or redemption activity. Check the terms for the specific program before you let a balance sit.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Go deeper</h2>
+    <p>For the full value chart, the 100,000-point table and program-by-program guidance, read the <a href="https://www.loyaltytip.com/hotel/how-much-are-hotel-points-worth/">hotel points value chart and buying guide on LoyaltyTip</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><p>Values as of December 2026. This tool is for planning, not a quote from any hotel. Built and maintained by <a href="https://www.loyaltytip.com/">LoyaltyTip</a>, where you will find the full value charts and program guides.</p></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
