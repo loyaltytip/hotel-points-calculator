@@ -4,6 +4,12 @@ A free, standalone **hotel points calculator** that turns a points balance into 
 
 **[Try the live calculator →](https://loyaltytip.github.io/hotel-points-calculator/)**
 
+## Version and citation
+
+Current release: **v1.1.0** (18 December 2026). See [CHANGELOG.md](CHANGELOG.md) for dated changes.
+
+To reference this tool, cite: LoyaltyTip, *Hotel Points Calculator*, v1.1 (December 2026), [loyaltytip.github.io/hotel-points-calculator/](https://loyaltytip.github.io/hotel-points-calculator/). Typical values are the midpoints of LoyaltyTip's December 2026 planning bands; the methodology and programme-by-programme reasoning are on the [LoyaltyTip value chart](https://www.loyaltytip.com/hotel/how-much-are-hotel-points-worth/).
+
 This tool is part of [LoyaltyTip](https://www.loyaltytip.com/), an independent resource covering airline and hotel loyalty programs, points valuations, award charts, promotions and status guides. The reasoning behind every number here is written up in the [hotel points value chart and buying guide](https://www.loyaltytip.com/hotel/how-much-are-hotel-points-worth/).
 
 ---
